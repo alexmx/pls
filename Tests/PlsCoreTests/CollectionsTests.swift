@@ -46,7 +46,7 @@ struct CollectionsTests {
         let result = try await Subprocess.run(
             .name("git"), arguments: Arguments(arguments), output: .discarded, error: .string(limit: 1 << 16)
         )
-        #expect(result.terminationStatus.isSuccess, "git \(arguments): \(result.standardError ?? "")")
+        #expect(result.terminationStatus.isSuccess, "git \(arguments): \(result.standardError)")
     }
 
     private func automation(_ description: String) -> String {
