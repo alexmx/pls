@@ -74,7 +74,7 @@ struct CollectionsTests {
 
     /// git runs ssh in batch mode, so a failing ssh (here one that fails at once, with no network) ends the add with a
     /// message instead of a prompt, and leaves nothing behind.
-    @Test func aFailedSSHCloneSaysSoAndLeavesNothing() async throws {
+    @Test func aFailedSSHCloneSaysSoAndLeavesNothing() async {
         let store = CollectionStore(home: home.url, ssh: "/usr/bin/false")
         let error = await #expect(throws: CollectionStore.Failure.self) {
             try await store.add("alexmx/private-tools", overSSH: true)
@@ -121,7 +121,7 @@ struct CollectionsTests {
         #expect(!FileManager.default.fileExists(atPath: home.url.appending(path: "collections/alexmx").path))
     }
 
-    @Test func aMissingRepoFailsWithoutAsking() async throws {
+    @Test func aMissingRepoFailsWithoutAsking() async {
         let error = await #expect(throws: CollectionStore.Failure.self) { try await store.add("alexmx/nothing") }
         #expect(error?.description == "alexmx/nothing isn't a public GitHub repo")
         #expect(!FileManager.default.fileExists(atPath: home.url.appending(path: "collections/alexmx").path))

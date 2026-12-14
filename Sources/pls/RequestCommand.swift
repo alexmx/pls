@@ -59,9 +59,11 @@ struct RequestCommand: AsyncParsableCommand {
         }
         list(closest, numbered: true)
         guard !options.dryRun, Prompt.isInteractive else {
-            printError(options.dryRun
-                ? "pls would ask which one to run."
-                : "pls: no terminal to choose in; run one with `pls run <id>`")
+            printError(
+                options.dryRun
+                    ? "pls would ask which one to run."
+                    : "pls: no terminal to choose in; run one with `pls run <id>`"
+            )
             throw Exit.modelUnavailable
         }
         guard let index = try Prompt.choose(among: closest.count) else { throw Exit.modelUnavailable }

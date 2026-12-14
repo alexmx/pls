@@ -69,9 +69,11 @@ struct CollectionCommand: ParsableCommand {
             if trust {
                 printWarnings(pending)
                 try failing { () throws(CollectionStore.Failure) in try store.trust(source) }
-                print(installing
-                    ? "Installed \(source), trusted: \(counted(total)) on."
-                    : "Trusted \(source): \(counted(total)) on.")
+                print(
+                    installing
+                        ? "Installed \(source), trusted: \(counted(total)) on."
+                        : "Trusted \(source): \(counted(total)) on."
+                )
                 return
             }
             if installing {
@@ -336,10 +338,12 @@ private func find(_ reference: String, in store: CollectionStore) throws -> (sou
         store.automations(of: source).first { $0.id == id }.map { (source, $0) }
     }
     guard found.count == 1, let match = found.first else {
-        printError(found.isEmpty
-            ? "pls: no installed collection has an automation \(id); `pls collection list` shows them"
-            :
-            "pls: several collections have \(id); use one of \(found.map { "\($0.0)/\(id)" }.joined(separator: ", "))")
+        printError(
+            found.isEmpty
+                ? "pls: no installed collection has an automation \(id); `pls collection list` shows them"
+                :
+                "pls: several collections have \(id); use one of \(found.map { "\($0.0)/\(id)" }.joined(separator: ", "))"
+        )
         throw Exit.notFound
     }
     return match

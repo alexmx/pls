@@ -97,16 +97,20 @@ struct DoctorCommand: AsyncParsableCommand {
         do throws(NLResolver.ModelError) {
             let budget = try await NLResolver().routingBudget(for: library)
             guard budget.automations > 0 else {
-                print(library.automations.isEmpty
-                    ? "\nModel: available"
-                    : "\nModel: available · no automation has a description, so requests have nothing to pick from")
+                print(
+                    library.automations.isEmpty
+                        ? "\nModel: available"
+                        : "\nModel: available · no automation has a description, so requests have nothing to pick from"
+                )
                 return
             }
             let percent = budget.tokens * 100 / budget.contextSize
             let count = budget.automations
-            print("\nModel: available · routing uses \(budget.tokens) of \(budget.contextSize) tokens (\(percent)%) "
-                + "for \(count) automation\(count == 1 ? "" : "s")"
-                + (budget.isShortlisted ? "; requests read the \(Shortlist.size) closest first" : ""))
+            print(
+                "\nModel: available · routing uses \(budget.tokens) of \(budget.contextSize) tokens (\(percent)%) "
+                    + "for \(count) automation\(count == 1 ? "" : "s")"
+                    + (budget.isShortlisted ? "; requests read the \(Shortlist.size) closest first" : "")
+            )
             if let warning = budget.warning {
                 print(row(.warning, warning))
             }

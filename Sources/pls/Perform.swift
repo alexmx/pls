@@ -41,9 +41,11 @@ func perform(_ binding: Binding, via trigger: HistoryEntry.Trigger, options: Run
             throw Exit.usage
         }
         if asksFirst(binding) {
-            printError(trigger == .request
-                ? "pls: a request asks before running; pass --yes to run it without a terminal"
-                : "pls: \(automation.id) asks before running; pass --yes to run it without a terminal")
+            printError(
+                trigger == .request
+                    ? "pls: a request asks before running; pass --yes to run it without a terminal"
+                    : "pls: \(automation.id) asks before running; pass --yes to run it without a terminal"
+            )
             throw Exit.usage
         }
     }

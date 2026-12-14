@@ -51,8 +51,10 @@ func review(_ pending: [Automation], of source: String, store: CollectionStore) 
             }
         }
         let left = pending.count - approved
-        print("\nTurned on \(approved) of \(pending.count)"
-            + (left == 0 ? "." : "; the rest stay off until `pls collection review \(source)`."))
+        print(
+            "\nTurned on \(approved) of \(pending.count)"
+                + (left == 0 ? "." : "; the rest stay off until `pls collection review \(source)`.")
+        )
     }
 }
 
