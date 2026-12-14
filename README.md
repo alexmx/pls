@@ -67,8 +67,9 @@ pls doctor --examples kill-port                    # does the model pick it for 
 ```
 
 Before a run, pls shows the plan: each value and where it came from. Answer with one key: Enter or `y` runs it, `e`
-edits the values, `n` doesn't run it. `--dry-run` shows what would run without running it, and `--yes` skips the
-question.
+edits the values, `n` doesn't run it. A request that comes out exactly like an earlier run that succeeded (same
+automation, same values) runs without asking, as there's nothing new to check; it shows the one-line plan instead.
+`--dry-run` shows what would run without running it, and `--yes` skips the question.
 
 ## Writing automations
 

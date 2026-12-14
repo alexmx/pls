@@ -147,6 +147,15 @@ public struct HistoryStore: Sendable {
     }()
 }
 
+extension HistoryStore {
+    /// How many runs of `binding`'s automation succeeded with exactly its values, defaults included. A request that
+    /// resolves to values like these has been checked before, so pls doesn't ask again.
+    public func successfulRuns(like binding: Binding) -> Int {
+        let values = binding.values.mapValues(\.value)
+        return recent(.max).count { $0.id == binding.automation.id && $0.params == values && $0.exit == 0 }
+    }
+}
+
 /// Why the last run can't be repeated.
 public enum ReplayError: Error, Equatable {
     case noHistory

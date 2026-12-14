@@ -20,10 +20,14 @@ func perform(_ binding: Binding, via trigger: HistoryEntry.Trigger, options: Run
     let (yes, dryRun) = (options.yes, options.dryRun)
     var binding = binding
     let automation = binding.automation
-    // A request is the model's guess, so it's always shown before it runs. An automation can ask only for some of a
-    // param's choices, so this depends on the values, which prompting can still complete.
+    // A request is the model's guess, so it's shown before it runs, unless the same values ran fine before: then
+    // there's nothing new to check. An automation can ask only for some of a param's choices. Both depend on the
+    // values, which prompting can still complete.
+    func earlierRuns(_ binding: Binding) -> Int {
+        trigger == .request ? HistoryStore().successfulRuns(like: binding) : 0
+    }
     func asksFirst(_ binding: Binding) -> Bool {
-        (automation.confirm.asks(for: binding) || trigger == .request) && !yes && !dryRun
+        (automation.confirm.asks(for: binding) || (trigger == .request && earlierRuns(binding) == 0)) && !yes && !dryRun
     }
 
     // Without a terminal nothing can be asked: fail before announcing anything.
@@ -63,6 +67,12 @@ func perform(_ binding: Binding, via trigger: HistoryEntry.Trigger, options: Run
     if asksFirst(binding) {
         // No is a choice, so pls exits 0 without running it.
         guard try await Prompt.review(&binding, preview: previewOutput) else { return }
+    } else if trigger == .request, !yes, !dryRun {
+        // Not asked because it ran before: still say what runs.
+        let style = Style(for: STDERR_FILENO)
+        let runs = earlierRuns(binding)
+        let note = runs == 1 ? "(same as an earlier run)" : "(same as \(runs) earlier runs)"
+        printError(summaryLine(binding, style: style) + "  " + style.dim(note))
     }
 
     if dryRun {

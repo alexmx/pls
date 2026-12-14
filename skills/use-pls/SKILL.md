@@ -183,8 +183,9 @@ That's all it knows, so:
 - Print one short line saying what happened ("Killed 2 processes on port 3000."), including when there was nothing
   to do. Exit non-zero on failure, with the reason on stderr.
 - Set `confirm: true` for anything destructive or hard to undo (deleting, killing, sending, overwriting). Requests
-  always show the plan and ask anyway; `confirm` makes `pls run` ask too. When only some choices are risky, name them
-  (`confirm: action=erase`) instead of asking for every run, and don't ask from inside the script.
+  show the plan and ask, but not when the same values already ran successfully; `confirm` makes pls ask every time,
+  for `pls run` too. When only some choices are risky, name them (`confirm: action=erase`) instead of asking for
+  every run, and don't ask from inside the script.
 - For something that keeps running (keep awake, a countdown, a delayed shutdown), set `@pls.background: true` rather
   than backgrounding it yourself with `&`, `nohup` or a pid file. pls starts it detached, prints its first line of
   output, and `pls jobs` lists it; running the automation again replaces the job, and `pls jobs stop <id>` ends it

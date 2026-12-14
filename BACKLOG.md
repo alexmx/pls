@@ -10,3 +10,5 @@
   values it can't point to. It removed invented values but filled real ones worse (evals: 16/21 and 12/21 right
   values against 21/21). Explicit defaults, which doctor now suggests, fix invented values instead.
 - Color in `pls list`, `pls show` and the collection review, through the `Style` helper the confirmation uses.
+- Requests that match an earlier successful run skip the review: a setting to turn that off, and asking again when the
+  automation's script changed since that run (its `Fingerprint`).

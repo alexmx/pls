@@ -156,6 +156,25 @@ struct HistoryTests {
             == "/tmp/s/pls/history.jsonl")
         #expect(HistoryStore.defaultFile(environment: [:]).path.hasSuffix("/.local/state/pls/history.jsonl"))
     }
+
+    @Test func countsSuccessfulRunsWithTheSameValues() throws {
+        let home = try TempHome()
+        let store = HistoryStore(file: home.url.appending(path: "history.jsonl"))
+        let automation = try makeAutomation("compress", params: "folder: path = ~/Desktop", "quality: int = 80")
+        let binding = ParamBinder.bind(automation, request: "compress at 60", values: ["quality": "60"])
+        #expect(store.successfulRuns(like: binding) == 0)
+
+        let same = ["folder": "~/Desktop", "quality": "60"]
+        try store.append(makeEntry("compress", params: same, chosen: ["quality"], via: .request))
+        try store.append(makeEntry("compress", params: same, chosen: ["folder", "quality"]))
+        // Another value, a value missing, a failed run, another automation.
+        try store.append(makeEntry("compress", params: ["folder": "~/Desktop", "quality": "70"]))
+        try store.append(makeEntry("compress", params: ["quality": "60"]))
+        try store.append(makeEntry("compress", params: same, exit: 1))
+        try store.append(makeEntry("resize", params: same))
+
+        #expect(store.successfulRuns(like: binding) == 2)
+    }
 }
 
 @Suite(.timeLimit(.minutes(1)))

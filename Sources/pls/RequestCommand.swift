@@ -2,7 +2,7 @@ import ArgumentParser
 import PlsCore
 
 /// `pls "<request>"`: the on-device model picks an automation and fills its values, or without the model you pick one
-/// of the closest by words; the plan is shown before it runs.
+/// of the closest by words; the plan is shown before it runs, unless the same values ran before.
 struct RequestCommand: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "pls",
